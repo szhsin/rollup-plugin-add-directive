@@ -1,0 +1,17 @@
+name: Dependency update (deplift)
+
+on:
+  schedule:
+    - cron: '5 0 1 * *' # on the 1st of every month at 00:05 UTC
+  workflow_dispatch:
+
+jobs:
+  deplift:
+    uses: szhsin/deplift-action/.github/workflows/deplift.yml@v2
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    secrets: # Claude needs one of these. If both are set, it uses the API key.
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
